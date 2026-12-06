@@ -1,7 +1,7 @@
 ---
 title: about
 cover: ../assets/profile.jpg
-infoboxTitle: biinggala
+infoboxTitle: Heegun Choi(biinggala)
 infobox:
   인스타그램: '[@biinggala](https://www.instagram.com/biinggala/)'
   GitHub: '[biinggala](https://github.com/biinggala)'
