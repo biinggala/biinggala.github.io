@@ -7,8 +7,6 @@ infobox:
   직업: Creative Producer (블랙페이퍼)
   이메일: '[biinggala@gmail.com](mailto:biinggala@gmail.com)'
   인스타그램: '[@biinggala](https://www.instagram.com/biinggala/)'
-  스레드: '[@biinggala](https://www.threads.net/@biinggala)'
-  유튜브: '[@biinggala](https://www.youtube.com/@biinggala)'
   GitHub: '[biinggala](https://github.com/biinggala)'
 galleryTitle: inspirations
 # 사진 격자: 평소엔 사진만, 마우스를 올리면 이름 · 설명.
@@ -61,7 +59,7 @@ gallery:
 ## 외부 링크
 
 - 이메일 [biinggala@gmail.com](mailto:biinggala@gmail.com)
-- [인스타그램 @biinggala](https://www.instagram.com/biinggala/) · [스레드](https://www.threads.net/@biinggala) · [유튜브](https://www.youtube.com/@biinggala) · [GitHub](https://github.com/biinggala)
+- [인스타그램 @biinggala](https://www.instagram.com/biinggala/) · [GitHub](https://github.com/biinggala)
 - Cringe Friends: [유튜브](https://www.youtube.com/@CringeFriendsOfficial) · [인스타그램](https://www.instagram.com/crngfriends/)
 - [룩백lkbk](https://www.youtube.com/@2B60BD) — 블랙페이퍼의 유튜브 채널, 〈4X4〉
 - [때때때 TTT](https://www.youtube.com/@traveler_ttt) — 〈72시간 소개팅〉
