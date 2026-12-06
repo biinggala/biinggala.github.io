@@ -29,8 +29,7 @@ npm run build    # dist/ 에 정적 사이트 생성
 | 메뉴 · 탭 같은 화면 글자 (한/영) | `src/i18n.ts` |
 | about의 inspirations | `src/content/wiki/about.md`의 `gallery` |
 
-문법은 사이트의 '문서 쓰는 법' 글(`src/content/wiki/how-to-write.md`)에 정리돼 있습니다.
-`sample-brand-film.md`는 예시이니 지우거나 바꿔 쓰세요.
+문법은 [GUIDE.md](GUIDE.md)에 정리돼 있습니다.
 
 ## 배포 (GitHub Pages)
 
