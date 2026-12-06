@@ -26,6 +26,8 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 24
+          # 마크다운 변환 캐시를 쓰지 않음 — 플러그인을 고쳐도 예전 결과가 남는 걸 막기 위해 (사이트가 작아 빌드는 금방)
+          cache: false
 
   deploy:
     needs: build
