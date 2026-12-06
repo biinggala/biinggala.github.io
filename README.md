@@ -16,7 +16,8 @@ npm run build    # dist/ 에 정적 사이트 생성
 - `/works` — works (표지 격자: 글 머리말에 `kind: work`)
 - `/wiki/about` — about (`src/content/wiki/about.md`)
 - `/wiki/문서-id` — 글 한 편 (목차, 정보상자, 각주, 편집 · 역사 보기 탭)
-- `/en/...` — 같은 페이지의 영어판 (영어 글은 `src/content/wiki/en/`에 같은 파일 이름으로, 없으면 한국어 원본)
+- 기본 화면은 영어. `/ko/...` — 같은 페이지의 한국어판
+- 글 원본은 한국어(`src/content/wiki/`), 영어판은 `src/content/wiki/en/`에 같은 파일 이름으로 (없으면 영어 화면에도 한국어 원본)
 
 ## 어디를 고치면 되나
 

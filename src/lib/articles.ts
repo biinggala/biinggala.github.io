@@ -28,7 +28,7 @@ export function withBase(p: string) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return base + (p.startsWith('/') ? p : '/' + p);
 }
-/** 언어별 주소: ('/works', 'en') → /en/works,  ('/', 'en') → /en/ */
+/** 언어별 주소: ('/works', 'ko') → /ko/works,  ('/', 'ko') → /ko/ */
 export const langUrl = (p: string, lang: Lang) => withBase(langPrefix(lang) + p);
 export const articleUrl = (id: string, lang: Lang = 'ko') => withBase(`${langPrefix(lang)}/wiki/${id}`);
 

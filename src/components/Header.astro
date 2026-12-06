@@ -12,12 +12,12 @@ interface Props {
 }
 const { lang, section } = Astro.props;
 
-// 지금 주소의 짝: /works ↔ /en/works
+// 지금 주소의 짝: /works ↔ /ko/works
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rest = Astro.url.pathname.slice(base.length) || '/';
-const plain = rest.replace(/^\/en(?=\/|$)/, '') || '/';
-const altKo = Astro.props.altKo ?? withBase(plain);
-const altEn = Astro.props.altEn ?? withBase('/en' + plain);
+const plain = rest.replace(/^\/ko(?=\/|$)/, '') || '/';
+const altKo = Astro.props.altKo ?? withBase('/ko' + plain);
+const altEn = Astro.props.altEn ?? withBase(plain);
 
 const nav: { key: Section; href: string }[] = [
   { key: 'about', href: langUrl('/wiki/about', lang) },

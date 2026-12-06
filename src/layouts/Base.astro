@@ -22,15 +22,15 @@ interface Props {
   altKo?: string;
   altEn?: string;
 }
-const { title, lang = 'ko', image, lastModified, home = false, narrow = false, section, altKo, altEn } = Astro.props;
+const { title, lang = 'en', image, lastModified, home = false, narrow = false, section, altKo, altEn } = Astro.props;
 const description = Astro.props.description ?? t(lang).description;
 const fullTitle = home ? (SITE.tagline ? `${SITE.name}, ${SITE.tagline}` : SITE.name) : `${title} - ${SITE.name}`;
 
 // 검색엔진용: 같은 페이지의 다른 언어 주소
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const plain = (Astro.url.pathname.slice(base.length) || '/').replace(/^\/en(?=\/|$)/, '') || '/';
-const hrefKo = new URL(withBase(plain), Astro.site);
-const hrefEn = new URL(withBase('/en' + plain), Astro.site);
+const plain = (Astro.url.pathname.slice(base.length) || '/').replace(/^\/ko(?=\/|$)/, '') || '/';
+const hrefKo = new URL(withBase('/ko' + plain), Astro.site);
+const hrefEn = new URL(withBase(plain), Astro.site);
 ---
 <!doctype html>
 <html lang={lang}>

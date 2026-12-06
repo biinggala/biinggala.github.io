@@ -11,7 +11,8 @@ export default function remarkWikilinks({ base = '/' } = {}) {
   return (tree, file) => {
     const titles = scanArticles();
     const en = isEnFile(file);
-    const linkBase = en ? `${(base || '/').replace(/\/$/, '')}/en` : base;
+    // 영어 화면이 기본(/), 한국어 화면은 /ko 아래
+    const linkBase = en ? base : `${(base || '/').replace(/\/$/, '')}/ko/`;
     const redTitle = en ? 'This page does not exist yet' : '아직 없는 문서';
 
     const makeNode = (target, label) => {

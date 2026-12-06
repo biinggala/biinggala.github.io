@@ -1,4 +1,4 @@
-// 한/영 화면 글자. 한국어가 기본(주소 /), 영어는 /en/ 아래.
+// 한/영 화면 글자. 영어가 기본(주소 /), 한국어는 /ko/ 아래.
 export type Lang = 'ko' | 'en';
 export const LANGS: Lang[] = ['ko', 'en'];
 
@@ -51,10 +51,10 @@ export const UI = {
 
 export const t = (lang: Lang) => UI[lang];
 
-/** 언어별 주소 앞머리: 한국어 '' · 영어 '/en' */
-export const langPrefix = (lang: Lang) => (lang === 'en' ? '/en' : '');
+/** 언어별 주소 앞머리: 영어 '' · 한국어 '/ko' */
+export const langPrefix = (lang: Lang) => (lang === 'ko' ? '/ko' : '');
 
 /** 주소(base 다음 부분)에서 언어 알아내기 */
 export function langOfPath(rest: string): Lang {
-  return /^\/en(\/|$)/.test(rest) ? 'en' : 'ko';
+  return /^\/ko(\/|$)/.test(rest) ? 'ko' : 'en';
 }

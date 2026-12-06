@@ -1,4 +1,4 @@
-// 링크 미리보기 카드가 쓰는 문서 색인 (한국어 /previews.json · 영어 /en/previews.json)
+// 링크 미리보기 카드가 쓰는 문서 색인 (영어 /previews.json · 한국어 /ko/previews.json)
 import { getImage } from 'astro:assets';
 import { getDocs, articleUrl, excerpt, fmtDate } from './articles';
 import type { Lang } from '../i18n';

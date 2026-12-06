@@ -1,13 +1,13 @@
 ---
-// 없는 주소 (GitHub Pages 는 404 페이지가 하나뿐이라 한/영을 함께 적음)
+// 없는 주소 (GitHub Pages 는 404 페이지가 하나뿐이라 영/한을 함께 적음)
 import Article from '../layouts/Article.astro';
 import { withBase } from '../lib/articles';
 ---
-<Article title="문서 없음 · Not found" altKo={withBase('/')} altEn={withBase('/en/')}>
-  <p><b><span class="nf-path">이 이름</span>의 문서가 없습니다.</b></p>
-  <p lang="en"><b>There is no page called <span class="nf-path">this name</span>.</b></p>
+<Article title="Not found · 문서 없음" lang="en" altKo={withBase('/ko/')} altEn={withBase('/')}>
+  <p><b>There is no page called <span class="nf-path">this name</span>.</b></p>
+  <p lang="ko"><b><span class="nf-path">이 이름</span>의 문서가 없습니다.</b></p>
   <ul>
-    <li><a href={withBase('/')}>blog</a> · <a href={withBase('/en/')} lang="en">blog (English)</a></li>
+    <li><a href={withBase('/')}>blog</a> · <a href={withBase('/ko/')} lang="ko">blog (한국어)</a></li>
     <li><a href={withBase('/works')}>works</a></li>
     <li><a href={withBase('/wiki/about')}>about</a></li>
   </ul>
