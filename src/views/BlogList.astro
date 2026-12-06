@@ -1,0 +1,21 @@
+---
+// blog: 날짜와 제목 (한국어 / 영어 화면 공용)
+import Article from '../layouts/Article.astro';
+import { getPosts, articleUrl, isoDate, dotDate } from '../lib/articles';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+---
+<Article title="blog" lang={lang} home plain section="blog">
+  {posts.length ? (
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <time datetime={isoDate(p.data.date!)}>{dotDate(p.data.date!)}</time>
+          <a href={articleUrl(p.id, lang)} lang={p.translated ? undefined : 'ko'}>{p.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  ) : <p class="empty-note">{t(lang).noPosts}</p>}
+</Article>

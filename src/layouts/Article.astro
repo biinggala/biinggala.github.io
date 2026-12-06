@@ -1,0 +1,79 @@
+---
+// 위키 문서 한 장의 틀: 제목, 탭, 목차, 본문
+import type { MarkdownHeading } from 'astro';
+import { SITE } from '../site.config';
+import Base from './Base.astro';
+import Toc from '../components/Toc.astro';
+import Icon from '../components/Icon.astro';
+import type { Section } from '../lib/articles';
+import { t, type Lang } from '../i18n';
+
+export interface Tab { label: string; href: string; selected?: boolean; title?: string }
+
+interface Props {
+  title: string;
+  lang?: Lang;
+  description?: string;
+  image?: string;
+  headings?: MarkdownHeading[];
+  tabsLeft?: Tab[];
+  tabsRight?: Tab[];
+  lastModified?: Date;
+  home?: boolean;
+  section?: Section;
+  /** true 면 큰 제목 · 탭 없이 본문만 (blog · works 목록) */
+  plain?: boolean;
+  altKo?: string;
+  altEn?: string;
+}
+const { title, lang = 'ko', description, image, headings = [], tabsLeft = [], tabsRight = [], lastModified, home, section, plain = false, altKo, altEn } = Astro.props;
+const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
+---
+<Base title={title} lang={lang} description={description} image={image} lastModified={lastModified} home={home} narrow={!hasToc} section={section} altKo={altKo} altEn={altEn}>
+  <div class="page-container">
+    <div class:list={['page-grid', { 'no-sidebar': !hasToc }]}>
+      {hasToc && (
+        <aside class="sidebar"><div class="sidebar-sticky"><Toc headings={headings} lang={lang} /></div></aside>
+      )}
+
+      <main class:list={['main-content', { plain }]}>
+        {plain ? (
+          <h1 class="visually-hidden">{title}</h1>
+        ) : (
+          <Fragment>
+            <div class="page-titlebar">
+              {hasToc && (
+                <div class="dropdown toc-dropdown-wrap">
+                  <button class="icon-button toc-toggle" aria-label={t(lang).toc} title={t(lang).toc} aria-haspopup="true" aria-expanded="false" data-dropdown="toc-dropdown">
+                    <Icon name="toc" />
+                  </button>
+                  <div id="toc-dropdown" class="dropdown-menu" hidden><Toc headings={headings} lang={lang} /></div>
+                </div>
+              )}
+              <h1 class="firstHeading">{title}</h1>
+            </div>
+
+            <div class="page-toolbar">
+              <ul class="tabs">
+                {tabsLeft.map((t) => <li class:list={{ selected: t.selected }}><a href={t.href} title={t.title}>{t.label}</a></li>)}
+              </ul>
+              <ul class="tabs">
+                {tabsRight.map((t) => <li class:list={{ selected: t.selected }}><a href={t.href} title={t.title}>{t.label}</a></li>)}
+              </ul>
+            </div>
+
+            {SITE.tagline && <div class="siteSub">{SITE.name}, {SITE.tagline}.</div>}
+          </Fragment>
+        )}
+
+        <div class="mw-body-content">
+          <slot />
+        </div>
+      </main>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../lib/toc';
+</script>

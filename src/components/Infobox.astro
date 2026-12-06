@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { inline } from '../lib/inline';
+import { fmtDate, type Doc } from '../lib/articles';
+
+type Value = string | number | Date | string[];
+interface Props {
+  title: string;
+  image?: ImageMetadata;
+  caption?: string;
+  rows: [string, Value | undefined | null][];
+  color?: string;
+  all: Doc[];
+}
+const { title, image, caption, rows, color, all } = Astro.props;
+
+const render = (v: Value) => {
+  if (v instanceof Date) return fmtDate(v, all[0]?.lang);
+  if (Array.isArray(v)) return v.map((x) => inline(x, all)).join('<br />');
+  return inline(v, all);
+};
+const shown = rows.filter(([k, v]) => k.trim().startsWith('#') || (v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
+---
+<table class="infobox" style={color ? `--infobox-head:${color}` : undefined}>
+  <tbody>
+    <tr><th colspan="2" class="infobox-above">{title}</th></tr>
+    {image && (
+      <tr>
+        <td colspan="2" class="infobox-image">
+          <Image src={image} alt={caption ?? title} width={540} />
+          {caption && <div class="infobox-caption" set:html={inline(caption, all)} />}
+        </td>
+      </tr>
+    )}
+    {shown.map(([label, value]) =>
+      label.trim().startsWith('#') ? (
+        <tr><th colspan="2" class="infobox-header">{label.trim().replace(/^#+\s*/, '')}</th></tr>
+      ) : label.trim() === '' || label.trim() === '-' ? (
+        <tr><td colspan="2" class="infobox-full" set:html={render(value!)} /></tr>
+      ) : (
+        <tr><th scope="row">{label}</th><td set:html={render(value!)} /></tr>
+      ),
+    )}
+  </tbody>
+</table>

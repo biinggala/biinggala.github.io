@@ -1,0 +1,32 @@
+---
+// works: 표지 격자. 표지(cover)가 있으면 사진, 없으면 첫 문단을 종이처럼. (한국어 / 영어 화면 공용)
+import { Image } from 'astro:assets';
+import Article from '../layouts/Article.astro';
+import { getDocs, getWorks, articleUrl, isoDate, dotDate, excerpt } from '../lib/articles';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const docs = await getDocs(lang);
+const works = await getWorks(lang);
+---
+<Article title="works" lang={lang} plain section="works">
+  {works.length ? (
+    <ul class="cover-grid">
+      {works.map((p) => (
+        <li class="cover-card" lang={p.translated ? undefined : 'ko'}>
+          <a href={articleUrl(p.id, lang)}>
+            <div class="cover-media">
+              {p.data.cover
+                ? <Image src={p.data.cover} alt="" width={640} />
+                : <p class="cover-page">{excerpt(p, docs, 260)}</p>}
+            </div>
+            <div class="cover-meta">
+              <span class="cover-name">{p.data.title}</span>
+              {p.data.date && <time datetime={isoDate(p.data.date)}>{dotDate(p.data.date)}</time>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : <p class="empty-note">{t(lang).noWorks}</p>}
+</Article>

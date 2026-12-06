@@ -1,0 +1,16 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { t, type Lang } from '../i18n';
+interface Props { headings: MarkdownHeading[]; lang: Lang }
+const { lang } = Astro.props;
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<nav class="vector-toc" aria-label={t(lang).toc}>
+  <div class="toc-heading"><h2>{t(lang).toc}</h2></div>
+  <ul>
+    <li><a href="#top">{t(lang).tocTop}</a></li>
+    {items.map((h) => (
+      <li class={`toc-level-${h.depth}`} data-toc-slug={h.slug}><a href={`#${h.slug}`}>{h.text}</a></li>
+    ))}
+  </ul>
+</nav>

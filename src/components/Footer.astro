@@ -1,0 +1,19 @@
+---
+import { SITE } from '../site.config';
+import { fmtDateTime } from '../lib/articles';
+import { t, type Lang } from '../i18n';
+interface Props { lastModified?: Date; lang: Lang }
+const { lastModified, lang } = Astro.props;
+---
+<footer class="footer">
+  <div class="footer-inner">
+    {lastModified && (
+      <ul class="footer-info">
+        <li>{t(lang).lastEdited(fmtDateTime(lastModified, lang))}</li>
+      </ul>
+    )}
+    <ul class="footer-places">
+      <li><a href={`https://github.com/${SITE.repo}`}>GitHub</a></li>
+    </ul>
+  </div>
+</footer>

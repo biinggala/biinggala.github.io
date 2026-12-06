@@ -1,0 +1,42 @@
+---
+// 사진 격자. 평소엔 사진만, 마우스를 올리면 이름과 설명이 보입니다.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../i18n';
+
+export interface GalleryItem {
+  image?: ImageMetadata;
+  name: string;
+  note?: string;
+  nameEn?: string;
+  noteEn?: string;
+  url?: string;
+}
+interface Props { items: GalleryItem[]; title?: string; lang: Lang }
+const { items, title, lang } = Astro.props;
+const en = lang === 'en';
+---
+<section class="wiki-gallery">
+  {title && <h2 class="gallery-title" id="gallery">{title}</h2>}
+  <ul class="gallery-grid">
+    {items.map((it) => {
+      const name = (en && it.nameEn) || it.name;
+      const note = (en && it.noteEn) || it.note;
+      const Tag = it.url ? 'a' : 'div';
+      const external = it.url && /^https?:/.test(it.url);
+      return (
+        <li>
+          <Tag class="gallery-item" href={it.url} rel={external ? 'noopener' : undefined} aria-label={note ? `${name} — ${note}` : name}>
+            {it.image
+              ? <Image src={it.image} alt="" width={480} />
+              : <span class="gallery-placeholder">{name}</span>}
+            <span class="gallery-caption" aria-hidden="true">
+              <b>{name}</b>
+              {note && <span>{note}</span>}
+            </span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+</section>

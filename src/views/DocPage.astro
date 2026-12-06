@@ -1,0 +1,46 @@
+---
+// 문서 한 편 (한국어 / 영어 화면 공용). 영어판이 없으면 한국어 원본을 안내문과 함께 보여 줌.
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Article from '../layouts/Article.astro';
+import Infobox from '../components/Infobox.astro';
+import Gallery from '../components/Gallery.astro';
+import { getDocs, articleUrl, editUrl, historyUrl, lastModified, fmtDate, sectionOf, type Doc } from '../lib/articles';
+import { t } from '../i18n';
+
+interface Props { doc: Doc }
+const { doc } = Astro.props;
+const { lang } = doc;
+const L = t(lang);
+const all = await getDocs(lang);
+const { Content, headings } = await render(doc.entry);
+const d = doc.data;
+
+const rows = Object.entries(d.infobox ?? {});
+if (d.date && rows.length) rows.unshift([L.date, fmtDate(d.date, lang)]);
+const showInfobox = rows.length > 0 || !!d.cover;
+const ogImage = d.cover ? (await getImage({ src: d.cover, width: 1200 })).src : undefined;
+const url = articleUrl(doc.id, lang);
+---
+<Article
+  title={d.title}
+  lang={lang}
+  description={d.description}
+  image={ogImage}
+  headings={headings}
+  lastModified={lastModified(doc)}
+  section={sectionOf(doc)}
+  tabsLeft={[{ label: L.tabArticle, href: url, selected: true }]}
+  tabsRight={[
+    { label: L.tabRead, href: url, selected: true },
+    { label: L.tabEdit, href: editUrl(doc), title: L.tabEditTitle },
+    { label: L.tabHistory, href: historyUrl(doc), title: L.tabHistoryTitle },
+  ]}
+>
+  {!doc.translated && <p class="not-translated">{L.notTranslated}</p>}
+  {showInfobox && <Infobox title={d.infoboxTitle ?? d.title} image={d.cover} caption={d.coverCaption} rows={rows} all={all} />}
+  <div lang={doc.translated ? undefined : 'ko'}>
+    <Content />
+  </div>
+  {d.gallery && d.gallery.length > 0 && <Gallery items={d.gallery} title={d.galleryTitle} lang={lang} />}
+</Article>

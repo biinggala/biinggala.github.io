@@ -1,0 +1,49 @@
+---
+import { SITE } from '../site.config';
+import { withBase, langUrl, type Section } from '../lib/articles';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  section?: Section;
+  /** 한/EN 전환 주소 (비우면 지금 주소에서 언어만 바꿈) */
+  altKo?: string;
+  altEn?: string;
+}
+const { lang, section } = Astro.props;
+
+// 지금 주소의 짝: /works ↔ /en/works
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rest = Astro.url.pathname.slice(base.length) || '/';
+const plain = rest.replace(/^\/en(?=\/|$)/, '') || '/';
+const altKo = Astro.props.altKo ?? withBase(plain);
+const altEn = Astro.props.altEn ?? withBase('/en' + plain);
+
+const nav: { key: Section; href: string }[] = [
+  { key: 'about', href: langUrl('/wiki/about', lang) },
+  { key: 'blog', href: langUrl('/', lang) },
+  { key: 'works', href: langUrl('/works', lang) },
+];
+---
+<header class="vector-header">
+  <a class="site-logo" href={langUrl('/', lang)} title={t(lang).home}>
+    <img class="logo-mark" src={withBase(SITE.photo)} alt="" width="30" height="30" />
+    <span class="wordmark">
+      <span class="wordmark-name">{SITE.name}</span>
+      {SITE.tagline && <span class="wordmark-tagline">{SITE.tagline}</span>}
+    </span>
+  </a>
+  <nav class="header-tools">
+    <ul class="site-nav">
+      {nav.map((n) => <li><a href={n.href} aria-current={section === n.key ? 'page' : undefined}>{n.key}</a></li>)}
+    </ul>
+    <span class="header-switches">
+      <button class="theme-toggle" id="theme-toggle" type="button" title={t(lang).themeToggle}>
+        <span class="to-dark">dark</span><span class="to-light">light</span>
+      </button>
+      {lang === 'ko'
+        ? <a class="lang-switch" href={altEn} hreflang="en" lang="en" title="English">en</a>
+        : <a class="lang-switch" href={altKo} hreflang="ko" lang="ko" title="한국어">kor</a>}
+    </span>
+  </nav>
+</header>
