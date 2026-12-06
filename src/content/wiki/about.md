@@ -11,11 +11,13 @@ galleryTitle: inspirations
 # nameEn · noteEn 은 영어 화면에서 쓸 이름 · 설명 (비우면 name · note 그대로)
 gallery:
   - name: 백남준
+    image: ../assets/inspirations/nam-june-paik.png
     nameEn: Nam June Paik
     note: 비디오 아트
     noteEn: Video art
     url: https://en.wikipedia.org/wiki/Nam_June_Paik
   - name: William Strobeck
+    image: ../assets/inspirations/william-strobeck.png
     note: 스케이트보드 영상
     noteEn: Skateboard films
     url: https://en.wikipedia.org/wiki/William_Strobeck
