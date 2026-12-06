@@ -3,6 +3,7 @@ title: about
 infobox:
   Based in: Seoul
   Work: Creative Producer (Blackpaper)
+  Email: '[biinggala@gmail.com](mailto:biinggala@gmail.com)'
   Instagram: '[@biinggala](https://www.instagram.com/biinggala/)'
   Threads: '[@biinggala](https://www.threads.net/@biinggala)'
   YouTube: '[@biinggala](https://www.youtube.com/@biinggala)'
@@ -31,6 +32,7 @@ infobox:
 
 ## External links
 
+- Email [biinggala@gmail.com](mailto:biinggala@gmail.com)
 - [Instagram @biinggala](https://www.instagram.com/biinggala/) · [Threads](https://www.threads.net/@biinggala) · [YouTube](https://www.youtube.com/@biinggala) · [GitHub](https://github.com/biinggala)
 - Cringe Friends: [YouTube](https://www.youtube.com/@CringeFriendsOfficial) · [Instagram](https://www.instagram.com/crngfriends/)
 - [룩백lkbk](https://www.youtube.com/@2B60BD): Blackpaper's YouTube channel, home of *4X4*

@@ -5,6 +5,7 @@ infoboxTitle: Heegun Choi(biinggala)
 infobox:
   활동: 서울
   직업: Creative Producer (블랙페이퍼)
+  이메일: '[biinggala@gmail.com](mailto:biinggala@gmail.com)'
   인스타그램: '[@biinggala](https://www.instagram.com/biinggala/)'
   스레드: '[@biinggala](https://www.threads.net/@biinggala)'
   유튜브: '[@biinggala](https://www.youtube.com/@biinggala)'
@@ -59,6 +60,7 @@ gallery:
 
 ## 외부 링크
 
+- 이메일 [biinggala@gmail.com](mailto:biinggala@gmail.com)
 - [인스타그램 @biinggala](https://www.instagram.com/biinggala/) · [스레드](https://www.threads.net/@biinggala) · [유튜브](https://www.youtube.com/@biinggala) · [GitHub](https://github.com/biinggala)
 - Cringe Friends: [유튜브](https://www.youtube.com/@CringeFriendsOfficial) · [인스타그램](https://www.instagram.com/crngfriends/)
 - [룩백lkbk](https://www.youtube.com/@2B60BD) — 블랙페이퍼의 유튜브 채널, 〈4X4〉
