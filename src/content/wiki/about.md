@@ -22,10 +22,12 @@ gallery:
     noteEn: Skateboard films
     url: https://en.wikipedia.org/wiki/William_Strobeck
   - name: Stanley Kubrick
+    image: ../assets/inspirations/stanley-kubrick.jpg
     note: 영화
     noteEn: Film
     url: https://en.wikipedia.org/wiki/Stanley_Kubrick
   - name: Sun Ra
+    image: ../assets/inspirations/sun-ra.jpg
     note: 음악
     noteEn: Music
     url: https://en.wikipedia.org/wiki/Sun_Ra
