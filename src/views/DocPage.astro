@@ -5,7 +5,7 @@ import { getImage } from 'astro:assets';
 import Article from '../layouts/Article.astro';
 import Infobox from '../components/Infobox.astro';
 import Gallery from '../components/Gallery.astro';
-import { getDocs, articleUrl, editUrl, historyUrl, lastModified, fmtDate, sectionOf, type Doc } from '../lib/articles';
+import { getDocs, articleUrl, lastModified, fmtDate, sectionOf, type Doc } from '../lib/articles';
 import { t } from '../i18n';
 
 interface Props { doc: Doc }
@@ -31,11 +31,6 @@ const url = articleUrl(doc.id, lang);
   lastModified={lastModified(doc)}
   section={sectionOf(doc)}
   tabsLeft={[{ label: L.tabArticle, href: url, selected: true }]}
-  tabsRight={[
-    { label: L.tabRead, href: url, selected: true },
-    { label: L.tabEdit, href: editUrl(doc), title: L.tabEditTitle },
-    { label: L.tabHistory, href: historyUrl(doc), title: L.tabHistoryTitle },
-  ]}
 >
   {!doc.translated && <p class="not-translated">{L.notTranslated}</p>}
   {showInfobox && <Infobox title={d.infoboxTitle ?? d.title} image={d.cover} caption={d.coverCaption} rows={rows} all={all} />}

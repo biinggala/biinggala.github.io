@@ -57,11 +57,10 @@ export default function rehypeWiki(options = {}) {
   return (tree, file) => {
     const abs = file?.path || file?.history?.[0];
     const rel = abs ? path.relative(process.cwd(), abs).split(path.sep).join('/') : null;
-    const editUrl = repo && rel && !rel.startsWith('..') ? `https://github.com/${repo}/edit/${branch}/${rel}` : null;
     const en = !!rel && rel.includes('src/content/wiki/en/');
     const L = en
-      ? { edit: 'edit', editTitle: 'Edit section (GitHub)', notes: 'Notes', back: 'Back to content' }
-      : { edit: '편집', editTitle: '이 문단 편집 (GitHub)', notes: '각주', back: '본문으로 돌아가기' };
+      ? { notes: 'Notes', back: 'Back to content' }
+      : { notes: '각주', back: '본문으로 돌아가기' };
 
     const visit = (node) => {
       if (!node.children) return;
@@ -104,15 +103,6 @@ export default function rehypeWiki(options = {}) {
           }
           visit(child);
           const wrap = el('div', { className: ['mw-heading', `mw-heading${child.tagName[1]}`] }, [child]);
-          if (editUrl) {
-            wrap.children.push(
-              el('span', { className: ['mw-editsection'] }, [
-                el('span', { className: ['mw-editsection-bracket'] }, [text('[')]),
-                el('a', { href: editUrl, title: L.editTitle }, [text(L.edit)]),
-                el('span', { className: ['mw-editsection-bracket'] }, [text(']')]),
-              ]),
-            );
-          }
           return wrap;
         }
 
